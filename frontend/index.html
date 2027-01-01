@@ -33,7 +33,16 @@
 
     <div class="top-actions">
         <button class="icon-btn" id="savedButton" title="Saved places">♡</button>
-        <button class="profile-btn">V</button>
+
+        <button class="auth-nav-btn" id="loginOpenButton">
+            Login
+        </button>
+
+        <button class="auth-nav-btn auth-register-btn" id="registerOpenButton">
+            Register
+        </button>
+
+        <button class="profile-btn" id="profileButton">V</button>
     </div>
 </header>
 
@@ -422,6 +431,13 @@
                     <form id="menuForm" class="owner-form">
 
                         <label>
+                            Select restaurant
+                            <select id="menuRestaurant" required>
+                            <option value="">Loading restaurants...</option>
+                        </select>
+                        </label>
+
+                        <label>
                             Dish name
                             <input name="dish" required placeholder="Enter dish name">
                         </label>
@@ -522,6 +538,113 @@
 </footer>
 
 
+<!-- LOGIN DIALOG -->
+<dialog id="loginDialog">
+    <form class="dialog-form" id="loginForm">
+        <button type="button" class="dialog-close" id="closeLogin">×</button>
+
+        <h2>Welcome Back</h2>
+        <p>Login to your Plateproof account.</p>
+
+        <input
+            type="email"
+            id="loginEmail"
+            name="email"
+            placeholder="Email address"
+            required
+        >
+
+        <input
+            type="password"
+            id="loginPassword"
+            name="password"
+            placeholder="Password"
+            required
+        >
+        <label>
+            <input type="checkbox" id="showLoginPassword">
+                Show password
+        </label>
+
+        <button type="submit" class="primary-btn">Login</button>
+
+        <p id="loginMessage"></p>
+
+        <button type="button" class="auth-switch" id="switchToRegister">
+            Don't have an account? Register
+        </button>
+    </form>
+</dialog>
+
+
+<!-- REGISTER DIALOG -->
+<dialog id="registerDialog">
+    <form class="dialog-form" id="registerForm">
+        <button type="button" class="dialog-close" id="closeRegister">×</button>
+
+        <h2>Create Account</h2>
+        <p>Join the Plateproof community.</p>
+
+        <input
+            type="text"
+            id="registerName"
+            name="name"
+            placeholder="Full name"
+            required
+        >
+
+        <input
+            type="email"
+            id="registerEmail"
+            name="email"
+            placeholder="Email address"
+            required
+        >
+
+        <input
+            type="password"
+            id="registerPassword"
+            name="password"
+            placeholder="Password (minimum 8 characters)"
+            minlength="8"
+            required
+        >
+        <label>
+            <input type="checkbox" id="showRegisterPassword">
+                Show password
+        </label>
+
+        <select id="registerRole" name="role" required>
+            <option value="customer">Customer</option>
+            <option value="owner">Restaurant Owner</option>
+        </select>
+
+        <button type="submit" class="primary-btn">Register</button>
+
+        <p id="registerMessage"></p>
+
+        <button type="button" class="auth-switch" id="switchToLogin">
+            Already have an account? Login
+        </button>
+    </form>
+</dialog>
+
+<!-- USER PROFILE DIALOG -->
+<dialog id="profileDialog">
+    <div class="dialog-form">
+        <button type="button" class="dialog-close" id="closeProfile">×</button>
+
+        <h2>My Profile</h2>
+
+        <p id="profileName">Guest</p>
+        <p id="profileRole">Not logged in</p>
+
+        <button type="button" class="primary-btn" id="logoutButton">
+            Logout
+        </button>
+    </div>
+</dialog>
+
 <!-- Add restaurant dialog -->
 
 <dialog id="addRestaurantDialog">
@@ -560,10 +683,120 @@
             Average price for two
             <input name="price" type="number" min="1" required placeholder="500">
         </label>
+        <!-- OFFICIAL CONTACT DETAILS -->
 
+        <label>
+            Official contact number
+        <input
+            type="tel"
+            name="contact_number"
+            placeholder="Enter restaurant phone number"
+        >
+        </label>
+
+        <label>
+            Official email address
+        <input
+            type="email"
+            name="official_email"
+            placeholder="Enter restaurant email"
+        >
+        </label>
+
+    <div class="contact-visibility">
+    <label>
+        <input
+            type="checkbox"
+            name="show_phone"
+        >
+        Show phone number to customers
+    </label>
+
+    <label>
+        <input
+            type="checkbox"
+            name="show_email"
+        >
+        Show email address to customers
+    </label>
+    </div>
+    <label>
+        Restaurant image
+        <input
+            type="file"
+            name="image"
+            accept="image/*"
+            required
+        >
+    </label>
         <button class="primary-btn" type="submit">Create listing</button>
 
     </form>
+</dialog>
+<!-- CUSTOMER REVIEWS DIALOG -->
+
+<dialog id="reviewsDialog">
+
+    <div class="dialog-form">
+
+        <button type="button"
+                class="dialog-close"
+                id="closeReviews">×</button>
+
+        <h2 id="reviewRestaurantName">Restaurant Reviews</h2>
+
+        <p>Share your experience with the community.</p>
+        <div
+            id="reviewSuccessMessage"
+            role="status"
+            aria-live="polite"
+            style="display:none; padding:12px; margin:12px 0; background:#eee7ff; color:#5425a8; border-radius:10px; font-weight:600;"
+        ></div>
+
+        <form id="customerReviewForm">
+
+            <input
+                type="hidden"
+                id="reviewRestaurantId"
+            >
+
+            <label>Your rating</label>
+
+            <select id="reviewRating" required>
+                <option value="">Choose rating</option>
+                <option value="5">★★★★★ Excellent</option>
+                <option value="4">★★★★ Very Good</option>
+                <option value="3">★★★ Good</option>
+                <option value="2">★★ Fair</option>
+                <option value="1">★ Poor</option>
+            </select>
+
+            <label>Write your review</label>
+
+            <textarea
+                id="reviewComment"
+                rows="4"
+                maxlength="1000"
+                placeholder="Tell others about your experience..."
+            ></textarea>
+            <label>Upload food photos (Maximum 4)</label>
+                <input
+                    type="file"
+                    id="reviewPhotos"
+                    accept="image/jpeg,image/png,image/webp"
+                    multiple
+                >
+
+            <button type="submit" class="primary-btn">
+                Submit Review
+            </button>
+
+        </form>
+
+        <div id="customerReviewList"></div>
+
+    </div>
+
 </dialog>
 
 

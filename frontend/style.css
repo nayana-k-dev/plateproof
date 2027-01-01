@@ -1289,3 +1289,117 @@ dialog::backdrop {
         width: 100%;
     }
 }
+
+/* LOGIN AND REGISTER NAVIGATION */
+
+.auth-nav-btn {
+    border: 1px solid #77736a;
+    background: transparent;
+    color: white;
+    border-radius: 6px;
+    padding: 9px 13px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.auth-nav-btn:hover {
+    border-color: var(--purple);
+    color: #d8ccff;
+}
+
+.auth-register-btn {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: white;
+}
+
+.auth-register-btn:hover {
+    background: #6241d0;
+    color: white;
+}
+
+@media (max-width: 650px) {
+    .auth-nav-btn {
+        padding: 7px 6px;
+        font-size: 8px;
+    }
+}
+
+/* AUTHENTICATION FORM STYLES */
+
+.dialog-form input,
+.dialog-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 12px;
+    outline: none;
+}
+
+.dialog-form input:focus,
+.dialog-form select:focus {
+    border-color: var(--purple);
+}
+
+.auth-switch {
+    border: 0;
+    background: transparent;
+    color: var(--purple);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#loginMessage,
+#registerMessage {
+    min-height: 16px;
+    font-size: 11px;
+}
+
+/* PLATEPROOF - REVIEW PHOTO FIX */
+
+#reviewsDialog {
+    width: min(700px, calc(100vw - 32px));
+    max-width: 700px;
+    max-height: 90vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+#reviewsDialog .dialog-form {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.review-photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin-top: 14px;
+}
+
+.customer-review .review-food-photo {
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    background: #f5f1ff;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 500px) {
+    #reviewsDialog {
+        width: calc(100vw - 20px);
+    }
+
+    .customer-review .review-food-photo {
+        height: 145px;
+    }
+}
